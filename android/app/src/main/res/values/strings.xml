@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EdgeHop</string>
+    <string name="a11y_label">EdgeHop — ماوس وكيبورد الكمبيوتر</string>
+    <string name="a11y_description">بيسمح لماوس وكيبورد الكمبيوتر يتحكموا في الموبايل لاسلكيًا: يعرض مؤشر، وينفّذ الضغط والسحب والسكرول والكتابة. مش بيقرأ ولا بيبعت محتوى شاشتك لأي حد؛ بيستقبل بس أوامر الماوس والكيبورد من أجهزتك اللي عليها نفس كود الاقتران.</string>
+    <string name="share_label">ابعت للكمبيوتر (EdgeHop)</string>
+</resources>
