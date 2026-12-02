@@ -15,16 +15,20 @@
 - **على الموبايل**: مؤشر حقيقي فوق كل التطبيقات، كليك = لمسة، ضغطة طويلة، **سحب حي** (Android 8+)، سكرول بعجلة الماوس، كليك يمين = رجوع.
 - **الكيبورد بيحترم لغة اللاب**: لو كاتب عربي على اللاب، يوصل عربي على الموبايل. Ctrl+A/C/V/X، الأسهم، Backspace، Enter… وكمان Esc = رجوع، زرار Windows = الشاشة الرئيسية، Alt+Tab = التطبيقات الأخيرة، PrtSc = سكرين شوت، أزرار الصوت والميديا.
 - **حافظة مشتركة**: انسخ على اللاب والصق على الموبايل (والعكس بزرار أو بـ "مشاركة ← EdgeHop").
-- **سريع وخفيف**: تطبيق أندرويد **‎~60 KB** من غير أي مكتبات، وبرنامج ويندوز **‎~270 KB**. الحركة بتتجمع وبتتبعت في رسالة واحدة لو الشبكة اتأخرت (مفيش تراكم ولا لاج)، وWi-Fi lock بوضع low-latency على الموبايل.
+- **سريع وخفيف**: تطبيق أندرويد **‎~60 KB** من غير أي مكتبات، وبرنامج ويندوز بمثبّت واحد فيه كل اللي محتاجه (مش محتاج تنزّل ‎.NET). الحركة بتتجمع وبتتبعت في رسالة واحدة لو الشبكة اتأخرت (مفيش تراكم ولا لاج)، وWi-Fi lock بوضع low-latency على الموبايل.
 - **مشفّر**: AES-256-GCM لكل رسالة، ومفاتيح جلسة جديدة كل اتصال، وكود اقتران (PBKDF2 100k). مفيش سيرفر ولا إنترنت — كله على الواي فاي بتاعك.
 - **ثبات الاتصال**: اكتشاف تلقائي على الشبكة، Ping كل ثانية، وإعادة اتصال تلقائية. لو الاتصال وقع وإنت بتتحكم في جهاز تاني، الماوس يرجع لك فورًا.
 
 ## التشغيل السريع
 
 ### 1) على الويندوز
-1. نزّل `EdgeHop-win-x64.exe` من [Releases](../../releases) وشغّله (أو النسخة الصغيرة `needs-dotnet10` لو عندك .NET 10).
-2. دوس الزرار البرتقالي **"اسمح لـ EdgeHop في الجدار الناري"** مرة واحدة (هيطلب صلاحية أدمن).
+1. نزّل **`EdgeHop-Setup.exe`** من [Releases](../../releases) وثبّته. المثبّت فيه كل حاجة البرنامج محتاجها (‎.NET جوّه البرنامج نفسه، مش محتاج تنزّل أي حاجة تانية)، وهو اللي بيضيف قواعد **الجدار الناري** لوحده.
+2. EdgeHop بيشتغل دايمًا **كمسئول (Administrator)** عشان يقدر يتحكم حتى في البرامج اللي شغالة كأدمن ومفيش حاجة تعطّله:
+   - **مع الويندوز**: المثبّت بيعمل مهمة في Task Scheduler اسمها `EdgeHop` بتشغّله كأدمن أول ما تدخل على حسابك **من غير رسالة UAC**. تقدر تقفلها أو تفتحها من "يشتغل مع الويندوز" في البرنامج.
+   - **لو شغّلته بإيدك** (من قايمة ابدأ مثلًا): هتظهر رسالة UAC، دوس "نعم".
 3. انسخ **كود الاقتران** اللي ظاهر (أو اكتب كود من عندك).
+
+> عايز من غير تثبيت؟ فيه نسخة محمولة `EdgeHop-win-x64.exe` (ملف واحد، بيطلب صلاحية أدمن كل مرة، ولو الأجهزة مش ظاهرة دوس زرار **"اسمح لـ EdgeHop في الجدار الناري"**). إلغاء التثبيت من "إضافة/إزالة البرامج" بيشيل المهمة وقواعد الجدار الناري، وإعداداتك في `%APPDATA%\EdgeHop` بتفضل زي ما هي.
 
 ### 2) على الموبايل (أندرويد 7 أو أحدث)
 1. نزّل `EdgeHop-android.apk` وثبّته.
@@ -80,7 +84,7 @@
 
 - **iPhone مش مدعوم**: iOS مش بيسمح لأي تطبيق يتحكم في الشاشة.
 - **لمس الموبايل نفسه مش بيعدّي للكمبيوتر من الحافة** (أندرويد مش بيسمح لتطبيق يقرأ اللمس في التطبيقات التانية). البديل: وضع التاتش باد.
-- الشبابيك اللي شغالة **كأدمن** على الويندوز مش بتستقبل تحكم من غير ما EdgeHop نفسه يشتغل كأدمن (قيود UIPI في ويندوز). شاشة القفل وشاشة UAC مش ممكن التحكم فيهم.
+- شاشة القفل وشاشة UAC على الويندوز مش ممكن التحكم فيهم (ويندوز بيعزلهم عن أي برنامج، حتى لو شغال كأدمن).
 - لازم الأجهزة تكون على نفس الشبكة المحلية.
 
 ## البناء من المصدر
@@ -90,7 +94,11 @@
 ```powershell
 # Windows (.NET 10 SDK)
 dotnet build windows/EdgeHop.sln -c Release
-dotnet publish windows/EdgeHop/EdgeHop.csproj -c Release -r win-x64 -p:PublishSingleFile=true --self-contained false
+
+# Windows installer: publishes the self-contained exe and compiles installer/EdgeHop.iss
+# (fetches Inno Setup 6.7.1 from NuGet into installer/tools/, nothing installed system-wide)
+# -> dist/release/EdgeHop-Setup.exe + dist/release/EdgeHop-win-x64.exe
+powershell -ExecutionPolicy Bypass -File installer/build.ps1
 
 # Android (JDK 17+, Android SDK 36)
 cd android
@@ -100,6 +108,8 @@ cd android
 `windows/EdgeHop.Probe` is a scriptable fake device used for testing any EdgeHop peer, e.g.
 `EdgeHop.Probe 192.168.1.30 MY-CODE enter L 32768 move 20 0 30 click text "hello" bench 5`.
 Set `EDGEHOP_LOG=C:\path\log.txt` to get a diagnostics log from the Windows app.
+`EdgeHop.exe --register [--no-autostart]` adds the firewall rules and the `EdgeHop` logon task;
+`EdgeHop.exe --unregister` stops running copies and removes both (the installer runs these).
 
 </div>
 
@@ -129,5 +139,7 @@ system-wide pointer (accessibility overlay + gesture injection) with live drag, 
 layout-aware typing (the PC's active keyboard layout is used, so Arabic typed on the laptop arrives as
 Arabic), shared clipboard, and a touchpad mode for the reverse direction. Links are AES-256-GCM
 encrypted with per-session keys derived from a shared pairing code. The Android app is ~60 KB with zero
-dependencies; the Windows app is ~270 KB (framework-dependent) or a single self-contained exe.
+dependencies. On Windows, `EdgeHop-Setup.exe` installs a self-contained build (no .NET needed) that
+always runs as administrator, starts at logon through a Task Scheduler task (no UAC prompt), and sets
+up its firewall rules; a portable single exe is also published.
 See [docs/PROTOCOL.md](docs/PROTOCOL.md) for the wire protocol.

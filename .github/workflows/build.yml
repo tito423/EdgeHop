@@ -19,21 +19,15 @@ jobs:
           dotnet-version: "10.0.x"
       - name: Build
         run: dotnet build windows/EdgeHop.sln -c Release
-      - name: Publish (framework-dependent, small)
-        run: dotnet publish windows/EdgeHop/EdgeHop.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o out/small
-      - name: Publish (self-contained, no .NET needed)
-        run: dotnet publish windows/EdgeHop/EdgeHop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o out/full
-      - name: Package
+      - name: Installer (self-contained exe + Inno Setup from NuGet)
         shell: pwsh
-        run: |
-          Copy-Item out/small/EdgeHop.exe EdgeHop-win-x64-needs-dotnet10.exe
-          Copy-Item out/full/EdgeHop.exe EdgeHop-win-x64.exe
+        run: ./installer/build.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: EdgeHop-windows
           path: |
-            EdgeHop-win-x64.exe
-            EdgeHop-win-x64-needs-dotnet10.exe
+            dist/release/EdgeHop-Setup.exe
+            dist/release/EdgeHop-win-x64.exe
 
   android:
     runs-on: ubuntu-latest

@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using EdgeHop.Core;
-using Microsoft.Win32;
 
 namespace EdgeHop;
 
@@ -23,23 +22,13 @@ internal sealed class AppSettings
     public bool EdgePush { get; set; } = true;
     public bool ClipboardSync { get; set; } = true;
 
+    /// <summary>Backed by the "EdgeHop" Task Scheduler logon task (see <see cref="Autostart"/>).</summary>
     [JsonIgnore]
     public bool StartWithWindows
     {
-        get
-        {
-            using var k = Registry.CurrentUser.OpenSubKey(RunKey);
-            return k?.GetValue("EdgeHop") != null;
-        }
-        set
-        {
-            using var k = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (value) k.SetValue("EdgeHop", $"\"{Environment.ProcessPath}\" --minimized");
-            else k.DeleteValue("EdgeHop", false);
-        }
+        get => Autostart.IsEnabled();
+        set { if (value) Autostart.Enable(); else Autostart.Disable(); }
     }
-
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
     private static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "EdgeHop");
     private static readonly string FilePath = Path.Combine(Dir, "settings.json");

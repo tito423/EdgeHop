@@ -18,3 +18,6 @@ captures/
 
 # tools
 graphify-out/
+
+# Inno Setup build tool (fetched by installer/build.ps1)
+installer/tools/
