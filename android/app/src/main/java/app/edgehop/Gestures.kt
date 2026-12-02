@@ -85,8 +85,9 @@ class Gestures(private val svc: AccessibilityService) {
 
     fun scroll(x: Float, y: Float, wheelV: Int, wheelH: Int) {
         if (pressed) return
-        pendV += wheelV
-        pendH += wheelH
+        val k = Engine.scrollSpeed.coerceIn(0.25f, 4f) * (if (Engine.naturalScroll) -1f else 1f)
+        pendV += (wheelV * k).toInt()
+        pendH += (wheelH * k).toInt()
         lastX = x
         lastY = y
         if (!scrolling) pumpScroll()

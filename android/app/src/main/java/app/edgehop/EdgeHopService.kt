@@ -111,7 +111,19 @@ class EdgeHopService : AccessibilityService(), InputSink {
             overlay.show()
             overlay.setPressed(false)
             render.run()
+            if (Engine.vibrateOnEnter) buzz()
         }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun buzz() {
+        try {
+            val v = if (android.os.Build.VERSION.SDK_INT >= 31)
+                (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as android.os.VibratorManager).defaultVibrator
+            else getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator
+            if (android.os.Build.VERSION.SDK_INT >= 26) v.vibrate(android.os.VibrationEffect.createOneShot(18, 120))
+            else v.vibrate(18)
+        } catch (_: Exception) {}
     }
 
     override fun onMove(dx: Int, dy: Int) {

@@ -22,6 +22,26 @@ control any other one.
   usable about the code itself.
 * The device with the lexicographically **smaller id** opens the TCP link. If a device has
   been seen for more than 5 s without a link, the larger one connects too (asymmetric firewalls).
+* A device that hears a beacon with its own fingerprint but has no link to that device yet
+  answers with a **unicast** beacon to the sender (at most every 1.5 s per address). Many
+  routers do not forward broadcasts between their 2.4 and 5 GHz bands, and phones drop
+  broadcasts while saving power; unicast still gets through.
+* Beacons are also sent unicast to every manually entered address and to the last known
+  address of every device the sender was paired with.
+
+## Finding devices without discovery
+
+Discovery is best effort. Implementations additionally:
+
+* re-dial the last known address of every paired device every ~10 s while not linked;
+* run an **active scan**: an outgoing TCP connect to port 47801 on every host of the local
+  /24 (or smaller) subnet, 600 ms timeout, ~64 in parallel, followed by the normal
+  handshake. Windows runs it once a minute while nothing is connected (and on demand);
+  Android only on demand or while its app screen is open. Because the connection is
+  *outgoing*, it works even when the scanning device's own firewall (for example a
+  third-party antivirus firewall on the PC) drops incoming traffic. A handshake that fails
+  with a pairing-code mismatch is reported to the user ("EdgeHop found at x.x.x.x, but the
+  pairing code differs").
 
 ## Keys
 

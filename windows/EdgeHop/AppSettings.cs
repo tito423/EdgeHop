@@ -17,10 +17,37 @@ internal sealed class AppSettings
     public Dictionary<string, string> KnownNames { get; set; } = new();
     public Dictionary<string, DeviceOs> KnownOs { get; set; } = new();
 
+    /// <summary>Last IPv4 address of every paired device, dialled directly on start.</summary>
+    public Dictionary<string, string> KnownAddresses { get; set; } = new();
+
     public List<string> ManualPeers { get; set; } = new();
     public bool BlockCorners { get; set; } = true;
     public bool EdgePush { get; set; } = true;
     public bool ClipboardSync { get; set; } = true;
+
+    /// <summary>Crossing is suspended (tray / sidebar "pause").</summary>
+    public bool Paused { get; set; }
+
+    /// <summary>How long the pointer must rest against an edge before it crosses (ms).</summary>
+    public int SwitchDelayMs { get; set; }
+
+    /// <summary>Ctrl + Alt + arrow jumps straight to the device on that side.</summary>
+    public bool HotkeySwitch { get; set; } = true;
+
+    /// <summary>Pointer speed multiplier while another device controls this PC.</summary>
+    public double TargetSpeed { get; set; } = 1.0;
+
+    /// <summary>Tray notifications when a device connects or disconnects.</summary>
+    public bool Notifications { get; set; } = true;
+
+    /// <summary>Show a small bubble with the device name when the pointer crosses.</summary>
+    public bool SwitchToast { get; set; } = true;
+
+    /// <summary>Scan the LAN for devices while nothing is connected.</summary>
+    public bool AutoScan { get; set; } = true;
+
+    /// <summary>Index into the UI accent palette.</summary>
+    public int Accent { get; set; }
 
     /// <summary>Backed by the "EdgeHop" Task Scheduler logon task (see <see cref="Autostart"/>).</summary>
     [JsonIgnore]
@@ -34,6 +61,7 @@ internal sealed class AppSettings
     private static readonly string FilePath = Path.Combine(Dir, "settings.json");
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Converters = { new JsonStringEnumConverter() } };
 
+    [JsonIgnore]
     public bool IsFirstRun { get; private set; }
 
     public static AppSettings Load()

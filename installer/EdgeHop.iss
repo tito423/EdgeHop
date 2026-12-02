@@ -2,7 +2,7 @@
 ; self-contained exe (the .NET runtime is inside it) and passes AppVersion / SourceExe.
 
 #ifndef AppVersion
-  #define AppVersion "1.1.0"
+  #define AppVersion "1.2.0"
 #endif
 #ifndef SourceExe
   #define SourceExe "..\dist\full\EdgeHop.exe"
@@ -69,7 +69,11 @@ Name: "{autodesktop}\EdgeHop"; Filename: "{app}\EdgeHop.exe"; Tasks: desktopicon
 ; Firewall rules + the "EdgeHop" logon task (Task Scheduler, RunLevel=Highest).
 Filename: "{app}\EdgeHop.exe"; Parameters: "--register"; StatusMsg: "{cm:RegisterStatus}"; Flags: runhidden waituntilterminated; Tasks: autostart
 Filename: "{app}\EdgeHop.exe"; Parameters: "--register --no-autostart"; StatusMsg: "{cm:RegisterStatus}"; Flags: runhidden waituntilterminated; Tasks: not autostart
-Filename: "{app}\EdgeHop.exe"; Description: "{cm:LaunchProgram,EdgeHop}"; Flags: postinstall nowait skipifsilent
+; EdgeHop.exe requires elevation, and post-install entries run as the original (non-elevated)
+; user, where a plain CreateProcess fails with error 740. With the logon task, start it through
+; the task (elevated, no UAC prompt); otherwise go through ShellExecute so UAC can elevate it.
+Filename: "{sys}\schtasks.exe"; Parameters: "/run /tn EdgeHop"; Description: "{cm:LaunchProgram,EdgeHop}"; Flags: postinstall nowait skipifsilent runhidden; Tasks: autostart
+Filename: "{app}\EdgeHop.exe"; Description: "{cm:LaunchProgram,EdgeHop}"; Flags: postinstall nowait skipifsilent shellexec; Tasks: not autostart
 
 [UninstallRun]
 ; Stops running copies and removes the logon task and the firewall rules.

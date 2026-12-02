@@ -23,6 +23,8 @@ internal sealed class Router
     private int _localButtons;
     private Edge _pushEdge = Edge.None;
     private int _pushCount;
+    private long _edgeSince;
+    private const int VK_LEFT = 0x25, VK_UP = 0x26, VK_RIGHT = 0x27, VK_DOWN = 0x28, VK_CONTROL = 0x11, VK_MENU = 0x12;
 
     // ---- target side (someone else drives us)
     private string? _controllerId;
@@ -30,6 +32,7 @@ internal sealed class Router
     private string _entryNeighbor = "";
     private readonly HashSet<int> _heldKeys = new();
     private readonly HashSet<int> _heldButtons = new();
+    private double _fracX, _fracY;
 
     public Router(Node node, AppSettings cfg)
     {
@@ -41,6 +44,9 @@ internal sealed class Router
     public event Action<string?>? RemoteChanged;
     public event Action<string>? ClipboardReceived;
     public event Action? LayoutChangedByPeer;
+
+    /// <summary>Raised when the pointer crosses to another device by edge or hotkey (device name).</summary>
+    public event Action<string>? Crossed;
 
     public string? RemoteId => _remoteId;
     public string? ControllerId => _controllerId;
@@ -94,7 +100,7 @@ internal sealed class Router
     {
         lock (_gate)
         {
-            if (_remoteId == null) return false;
+            if (_remoteId == null) return LocalHotkey(h);
             var link = _node.Get(_remoteId);
             if (link == null) { ExitRemote(Edge.None, 0, sendRelease: false); return false; }
 
@@ -124,20 +130,34 @@ internal sealed class Router
         }
     }
 
+    /// <summary>Ctrl + Alt + arrow on this PC: jump to the device on that side.</summary>
+    private bool LocalHotkey(in KBDLLHOOKSTRUCT h)
+    {
+        if (!_cfg.HotkeySwitch || _cfg.Paused || (h.flags & LLKHF_UP) != 0 || (h.flags & LLKHF_INJECTED) != 0) return false;
+        int vk = (int)(h.vkCode & 0xFF);
+        if (vk is not (VK_LEFT or VK_UP or VK_RIGHT or VK_DOWN)) return false;
+        if ((GetAsyncKeyState(VK_CONTROL) & 0x8000) == 0 || (GetAsyncKeyState(VK_MENU) & 0x8000) == 0) return false;
+        var edge = vk switch { VK_LEFT => Edge.Left, VK_RIGHT => Edge.Right, VK_UP => Edge.Top, _ => Edge.Bottom };
+        if (!_cfg.Layout.TryGetValue(edge, out var id) || _node.Get(id) is not { } link) return false;
+        EnterRemote(link, edge.Opposite(), 32768, _node.Id);
+        return true;
+    }
+
     private bool TryCross(POINT pt)
     {
+        if (_cfg.Paused) return false;
         var edge = Screens.EdgeAt(pt);
         if (edge == Edge.None) { _pushEdge = Edge.None; _pushCount = 0; return false; }
         if (!_cfg.Layout.TryGetValue(edge, out var id)) return false;
         var link = _node.Get(id);
         if (link == null) return false;
         if (_cfg.BlockCorners && Screens.NearCorner(pt, edge)) return false;
-        if (_cfg.EdgePush)
-        {
-            // Require one extra "push" against the edge so hitting a scrollbar does not switch.
-            if (_pushEdge != edge) { _pushEdge = edge; _pushCount = 1; return false; }
-            if (++_pushCount < 2) return false;
-        }
+        if (_pushEdge != edge) { _pushEdge = edge; _pushCount = 1; _edgeSince = Environment.TickCount64; }
+        else _pushCount++;
+        // Optionally rest against the edge for a moment before crossing.
+        if (_cfg.SwitchDelayMs > 0 && Environment.TickCount64 - _edgeSince < _cfg.SwitchDelayMs) return false;
+        // Require one extra "push" against the edge so hitting a scrollbar does not switch.
+        if (_cfg.EdgePush && _pushCount < 2) return false;
         _pushEdge = Edge.None;
         _pushCount = 0;
         EnterRemote(link, edge.Opposite(), Screens.PosOnEdge(pt, edge), _node.Id);
@@ -158,6 +178,7 @@ internal sealed class Router
         Diag.Log($"enter remote {link.Name} edge={edgeOnTarget} pos={pos} park={_park.X},{_park.Y}");
         link.Send(Msg.Enter(edgeOnTarget, pos, neighborId));
         RemoteChanged?.Invoke(_remoteId);
+        Crossed?.Invoke(link.Name);
     }
 
     private void ExitRemote(Edge edgeHere, int pos, bool sendRelease)
@@ -173,6 +194,21 @@ internal sealed class Router
         _pushEdge = Edge.None;
         _pushCount = 0;
         RemoteChanged?.Invoke(null);
+        Crossed?.Invoke(_cfg.Name);
+    }
+
+    /// <summary>Send the pointer straight to a device in the layout (menu / hotkey).</summary>
+    public bool JumpTo(string id)
+    {
+        lock (_gate)
+        {
+            if (_cfg.Paused || _node.Get(id) is not { } link) return false;
+            var edge = _cfg.Layout.FirstOrDefault(kv => kv.Value == id).Key;
+            if (!_cfg.Layout.ContainsValue(id)) return false;
+            if (_remoteId != null) ExitRemote(Edge.None, 0, sendRelease: true);
+            EnterRemote(link, edge.Opposite(), 32768, _node.Id);
+            return true;
+        }
     }
 
     /// <summary>Take the pointer back (hotkey, tray menu, peer lost).</summary>
@@ -267,6 +303,7 @@ internal sealed class Router
                         _remoteId = next.Id;
                         next.Send(Msg.Enter(m.EdgeValue, m.B, link.Id));
                         RemoteChanged?.Invoke(_remoteId);
+                        Crossed?.Invoke(next.Name);
                     }
                     else
                     {
@@ -280,7 +317,13 @@ internal sealed class Router
     private void TargetMove(PeerLink link, int dx, int dy)
     {
         GetCursorPos(out var cur);
-        int nx = cur.X + dx, ny = cur.Y + dy;
+        double speed = Math.Clamp(_cfg.TargetSpeed, 0.25, 4.0);
+        _fracX += dx * speed;
+        _fracY += dy * speed;
+        int mx = (int)_fracX, my = (int)_fracY;
+        _fracX -= mx;
+        _fracY -= my;
+        int nx = cur.X + mx, ny = cur.Y + my;
         if (!OnAnyMonitor(nx, ny))
         {
             var exit = Screens.ExitEdge(cur, nx, ny);

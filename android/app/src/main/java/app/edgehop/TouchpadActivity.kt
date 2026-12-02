@@ -3,25 +3,24 @@ package app.edgehop
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
-import android.graphics.Color
-import android.graphics.Typeface
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.os.Bundle
 import android.os.SystemClock
 import android.text.InputType
+import android.text.TextUtils
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.WindowManager
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
-import android.widget.TextView
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.min
@@ -41,22 +40,26 @@ class TouchpadActivity : Activity() {
         targetId = intent.getStringExtra("id") ?: run { finish(); return }
         val peer = Engine.get(targetId) ?: run { finish(); return }
 
-        val dp = resources.displayMetrics.density
-        pad = Pad(this)
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.rgb(17, 24, 39))
-        }
-        root.addView(TextView(this).apply {
-            text = "🖐  بتتحكم في ${peer.name}\nإصبع: تحريك • لمسة: كليك • إصبعين: سكرول • لمسة بإصبعين: كليك يمين"
-            setTextColor(Color.rgb(200, 205, 215)); textSize = 13f; gravity = Gravity.CENTER
-            setPadding(0, (12 * dp).toInt(), 0, (12 * dp).toInt())
+        val ui = Ui(this)
+        pad = Pad(this, ui)
+        val root = ui.column()
+        val header = ui.row()
+        val heading = ui.column()
+        ui.add(heading, ui.text("تاتش باد", 24f, Ui.TEXT, bold = true))
+        ui.add(heading, ui.text("بتتحكم في ${peer.name}", 14f).apply {
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
         })
-        root.addView(pad, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-        val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        fun btn(label: String, onTouch: (Boolean) -> Unit) = Button(this).apply {
-            text = label; isAllCaps = false; setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(31, 41, 55))
-            typeface = Typeface.DEFAULT_BOLD
+        ui.weight(header, heading)
+        header.addView(ui.chip("متصل", Ui.GREEN))
+        ui.add(root, header)
+        root.addView(pad, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f).apply {
+            topMargin = ui.dp(12)
+        })
+
+        // Mouse buttons stay on their physical sides even though the labels are RTL.
+        val bar = ui.row().apply { layoutDirection = View.LAYOUT_DIRECTION_LTR }
+        fun btn(label: String, primary: Boolean = false, onTouch: (Boolean) -> Unit) = ui.button(label, primary).apply {
             @SuppressLint("ClickableViewAccessibility")
             setOnTouchListener { _, e ->
                 when (e.actionMasked) {
@@ -66,11 +69,11 @@ class TouchpadActivity : Activity() {
                 false
             }
         }
-        val lp = LinearLayout.LayoutParams(0, (64 * dp).toInt(), 1f).apply { setMargins(2, 2, 2, 2) }
-        bar.addView(btn("كليك شمال") { Engine.sendToRemote(Msg.button(1, it)) }, lp)
-        bar.addView(btn("⌨ كيبورد") { if (!it) pad.toggleKeyboard() }, lp)
-        bar.addView(btn("كليك يمين") { Engine.sendToRemote(Msg.button(2, it)) }, lp)
-        root.addView(bar)
+        ui.weight(bar, btn("كليك شمال") { Engine.sendToRemote(Msg.button(1, it)) })
+        ui.weight(bar, btn("⌨ كيبورد", primary = true) { if (!it) pad.toggleKeyboard() }, 8)
+        ui.weight(bar, btn("كليك يمين") { Engine.sendToRemote(Msg.button(2, it)) }, 8)
+        ui.add(root, bar, 10)
+        ui.screen(root, padding = 14)
         setContentView(root)
 
         if (!Engine.startRemote(targetId)) finish()
@@ -94,8 +97,10 @@ class TouchpadActivity : Activity() {
         return true
     }
 
-    private class Pad(context: Context) : FrameLayout(context) {
+    private class Pad(context: Context, ui: Ui) : FrameLayout(context) {
         private val dp = resources.displayMetrics.density
+        private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x319181FF }
+        private val hint: LinearLayout
         private var lastX = 0f
         private var lastY = 0f
         private var downAt = 0L
@@ -113,10 +118,42 @@ class TouchpadActivity : Activity() {
         init {
             isFocusable = true
             isFocusableInTouchMode = true
-            setBackgroundColor(Color.rgb(17, 24, 39))
-            addView(TextView(context).apply {
-                text = "تاتش باد"; setTextColor(Color.rgb(55, 65, 81)); textSize = 28f; gravity = Gravity.CENTER
-            }, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+            background = ui.gradient(Ui.FIELD, Ui.CARD, 24, Ui.BORDER)
+            clipToOutline = true
+            setWillNotDraw(false)
+            hint = ui.column().apply {
+                val pad = ui.dp(10)
+                setPadding(pad, pad, pad, pad)
+                background = ui.shape(Ui.FIELD, 16, Ui.BORDER)
+                ui.add(this, ui.text("حرّك بإصبع واضغط بلمسة", 14f, Ui.TEXT, bold = true).apply {
+                    gravity = Gravity.CENTER
+                })
+                ui.add(this, ui.text("إصبعين للسكرول، ولمسة بإصبعين لكليك يمين", 12f).apply {
+                    gravity = Gravity.CENTER
+                }, 3)
+            }
+            addView(hint, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER).apply {
+                setMargins(ui.dp(12), 0, ui.dp(12), 0)
+            })
+        }
+
+        override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+            super.onSizeChanged(w, h, oldw, oldh)
+            hint.visibility = if (h >= 100 * dp) View.VISIBLE else View.INVISIBLE
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+            val step = 20 * dp
+            var x = (width % step) / 2
+            while (x < width) {
+                var y = (height % step) / 2
+                while (y < height) {
+                    canvas.drawCircle(x, y, dp, gridPaint)
+                    y += step
+                }
+                x += step
+            }
         }
 
         @SuppressLint("ClickableViewAccessibility")
@@ -155,7 +192,8 @@ class TouchpadActivity : Activity() {
                         moved += dist
                         // pointer acceleration: slow = precise, fast = covers the whole screen
                         val gain = (1.0f + min(3.0f, dist / (6 * dp))) * 1.4f / dp * 2f
-                        fracX += dx * gain; fracY += dy * gain
+                        val speed = Engine.touchpadSpeed.coerceIn(0.25f, 4f)
+                        fracX += dx * gain * speed; fracY += dy * gain * speed
                         val ix = fracX.toInt(); val iy = fracY.toInt()
                         if (ix != 0 || iy != 0) {
                             fracX -= ix; fracY -= iy

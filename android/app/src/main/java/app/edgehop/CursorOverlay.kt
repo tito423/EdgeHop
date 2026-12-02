@@ -34,6 +34,11 @@ class CursorOverlay(private val context: Context) {
 
     fun show() {
         if (attached) return
+        // Pick up the size / colour chosen in the app.
+        val scale = Engine.cursorSize.coerceIn(0.6f, 2.5f)
+        arrow.scale = scale
+        arrow.color = Engine.CURSOR_COLORS.getOrElse(Engine.cursorColor) { Color.WHITE }
+        arrow.layoutParams = FrameLayout.LayoutParams((22 * density * scale).toInt(), (30 * density * scale).toInt())
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -74,6 +79,8 @@ class CursorOverlay(private val context: Context) {
 
     private class ArrowView(context: Context) : View(context) {
         var down = false
+        var scale = 1f
+        var color = Color.WHITE
         private val d = context.resources.displayMetrics.density
         private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -93,9 +100,12 @@ class CursorOverlay(private val context: Context) {
         override fun onDraw(canvas: Canvas) {
             canvas.save()
             canvas.translate(-1f * d, -1f * d)
-            canvas.scale(d * 1.15f, d * 1.15f)
-            fill.color = if (down) Color.rgb(37, 99, 235) else Color.WHITE
+            canvas.scale(d * 1.15f * scale, d * 1.15f * scale)
+            fill.color = if (down) Color.rgb(99, 102, 241) else color
             canvas.drawPath(path, fill)
+            // Dark pointers get a light outline so they stay visible on dark apps.
+            val lum = (Color.red(fill.color) * 299 + Color.green(fill.color) * 587 + Color.blue(fill.color) * 114) / 1000
+            stroke.color = if (lum < 90) Color.WHITE else Color.BLACK
             stroke.strokeWidth = 1.4f
             canvas.drawPath(path, stroke)
             canvas.restore()

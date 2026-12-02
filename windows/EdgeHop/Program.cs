@@ -13,7 +13,8 @@ internal static class Program
         if (args.Contains("--register")) return Register(autostart: !args.Contains("--no-autostart"));
         if (args.Contains("--unregister")) return Unregister();
 
-        using var mutex = new Mutex(true, @"Local\EdgeHop.Singleton", out bool first);
+        bool snapshot = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("EDGEHOP_SNAPSHOT"));
+        using var mutex = new Mutex(true, snapshot ? @"Local\EdgeHop.Snapshot" : @"Local\EdgeHop.Singleton", out bool first);
         using var showSignal = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\EdgeHop.Show");
         if (!first)
         {

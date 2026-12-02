@@ -16,8 +16,11 @@ captures/
 *.apk
 *.keystore
 
-# tools
-graphify-out/
+# graphify: the graph is committed; only machine-local files are ignored
+graphify-out/cache/
+graphify-out/.graphify_*
+graphify-out/.needs_update
+graphify-out/cost.json
 
 # Inno Setup build tool (fetched by installer/build.ps1)
 installer/tools/
