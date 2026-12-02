@@ -1,6 +1,7 @@
 package app.edgehop
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -42,6 +43,10 @@ import app.edgehop.Ui.Companion.TINT
 import kotlin.math.roundToInt
 
 class MainActivity : Activity() {
+    private companion object {
+        const val SUPPORT_URL = "https://paypal.me/Tito320"
+    }
+
     private val ui by lazy { Ui(this) }
     private val clipboard get() = getSystemService(ClipboardManager::class.java)
     private val refresh: () -> Unit = { renderNetwork() }
@@ -98,6 +103,13 @@ class MainActivity : Activity() {
         ui.buildPointer(page)
         ui.buildClipboard(page)
         ui.buildNetwork(page)
+        ui.add(page, ui.button("دعم التطبيق") {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL)))
+            } catch (_: ActivityNotFoundException) {
+                toast("مفيش متصفح يفتح رابط الدعم")
+            }
+        })
         page.requestFocus()
         if (savedInstanceState != null) {
             setLogOpen(savedInstanceState.getBoolean("logOpen"))

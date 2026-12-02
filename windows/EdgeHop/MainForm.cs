@@ -9,6 +9,8 @@ namespace EdgeHop;
 /// <summary>Settings window. Also the hidden message window for the clipboard listener.</summary>
 internal sealed class MainForm : Form
 {
+    private const string SupportUrl = "https://paypal.me/Tito320";
+
     private readonly AppSettings _cfg;
     private readonly Node _node;
     private readonly Router _router;
@@ -246,6 +248,10 @@ internal sealed class MainForm : Form
             new Lbl("لون الواجهة", 10.5f, Theme.Text, FontStyle.Bold) { Margin = new Padding(0, S(12), S(12), S(2)) },
             swatches);
         page.Controls.Add(general);
+
+        var about = new Card("عن التطبيق", "", GInfo);
+        about.Add(new HBox(new ModernButton("دعم التطبيق", GLink, BtnKind.Secondary, () => Shell(SupportUrl))));
+        page.Controls.Add(about);
         return page;
     }
 

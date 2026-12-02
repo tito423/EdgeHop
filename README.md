@@ -32,6 +32,8 @@
 
 ## التشغيل السريع
 
+**دعم التطبيق** عبر [PayPal](https://paypal.me/Tito320).
+
 ### 1) على الويندوز
 1. نزّل **`EdgeHop-Setup.exe`** من [Releases](../../releases) وثبّته. المثبّت فيه كل حاجة البرنامج محتاجها (‎.NET جوّه البرنامج نفسه، مش محتاج تنزّل أي حاجة تانية)، وهو اللي بيضيف قواعد **الجدار الناري** لوحده.
 2. EdgeHop بيشتغل دايمًا **كمسئول (Administrator)** عشان يقدر يتحكم حتى في البرامج اللي شغالة كأدمن ومفيش حاجة تعطّله:
@@ -164,3 +166,5 @@ dependencies. On Windows, `EdgeHop-Setup.exe` installs a self-contained build (n
 always runs as administrator, starts at logon through a Task Scheduler task (no UAC prompt), and sets
 up its firewall rules; a portable single exe is also published.
 See [docs/PROTOCOL.md](docs/PROTOCOL.md) for the wire protocol.
+
+**Support the app** via [PayPal](https://paypal.me/Tito320).
