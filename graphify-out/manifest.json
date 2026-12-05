@@ -6,9 +6,9 @@
     "semantic_hash": "9ccc6c69fe5a603957c00484202be6f0"
   },
   "android/app/build.gradle.kts": {
-    "mtime": 1796181433.265864,
-    "seen": 1796433608.1659074,
-    "ast_hash": "ab8f45c926f76f87c8265d2418eec711",
+    "mtime": 1796438724.2623127,
+    "seen": 1796455418.7596834,
+    "ast_hash": "3a9cd6a346829e6129cc17cef6aca145",
     "semantic_hash": ""
   },
   "android/app/src/main/java/app/edgehop/App.kt": {
@@ -186,9 +186,9 @@
     "semantic_hash": "9b5b773905b0f3e44883c12f6d8babb8"
   },
   "windows/EdgeHop/EdgeHop.csproj": {
-    "mtime": 1796433411.675207,
-    "seen": 1796433608.1659074,
-    "ast_hash": "6ef55d23ffb56aa2aab96a85b59c74b5",
+    "mtime": 1796438724.2257407,
+    "seen": 1796455418.7596834,
+    "ast_hash": "cb1cac4d79d0c3dd5cf0d56400d0fa9b",
     "semantic_hash": ""
   },
   "windows/EdgeHop/Firewall.cs": {
@@ -330,9 +330,9 @@
     "semantic_hash": ""
   },
   "TASK_FOLLOWUP.md": {
-    "mtime": 1796433998.1805303,
-    "seen": 1796434038.5134408,
-    "ast_hash": "b0fe66734ddc149e4aac9bda53130f9f",
+    "mtime": 1796455403.7212818,
+    "seen": 1796455418.7596834,
+    "ast_hash": "9e3154978fd2ab90eae38d0cf759f48a",
     "semantic_hash": ""
   }
 }
