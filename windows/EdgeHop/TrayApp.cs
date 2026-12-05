@@ -164,7 +164,17 @@ internal sealed class TrayApp : ApplicationContext
                 _sink.ShowAt(p);
                 _tray.Icon = _activeIcon;
                 var name = _node.Get(remoteId)?.Name ?? "?";
-                _tray.Text = ("EdgeHop → " + name)[..Math.Min(63, 11 + name.Length)];
+                var tooltip = "EdgeHop → " + name;
+                const int maxTooltipLength = 63;
+                if (tooltip.Length > maxTooltipLength)
+                {
+                    // Do not split a surrogate pair at the tray tooltip limit.
+                    int length = char.IsHighSurrogate(tooltip[maxTooltipLength - 1])
+                        ? maxTooltipLength - 1
+                        : maxTooltipLength;
+                    tooltip = tooltip[..length];
+                }
+                _tray.Text = tooltip;
             }
         });
     }

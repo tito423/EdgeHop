@@ -6,10 +6,10 @@
     "semantic_hash": "9ccc6c69fe5a603957c00484202be6f0"
   },
   "android/app/build.gradle.kts": {
-    "mtime": 1796177286.9504766,
-    "seen": 1796181010.9357667,
-    "ast_hash": "39acd58b6cdd39dd2523b37e7923eeb0",
-    "semantic_hash": "39acd58b6cdd39dd2523b37e7923eeb0"
+    "mtime": 1796181433.265864,
+    "seen": 1796433608.1659074,
+    "ast_hash": "ab8f45c926f76f87c8265d2418eec711",
+    "semantic_hash": ""
   },
   "android/app/src/main/java/app/edgehop/App.kt": {
     "mtime": 1796165876.8728955,
@@ -24,26 +24,26 @@
     "semantic_hash": "0bbb013d118900cf54129c1157f43547"
   },
   "android/app/src/main/java/app/edgehop/CursorOverlay.kt": {
-    "mtime": 1796176397.6128545,
-    "seen": 1796181010.9357667,
+    "mtime": 1796181433.269251,
+    "seen": 1796433608.1659074,
     "ast_hash": "a7f42f0fd9aeb61c5e856bcd48056712",
     "semantic_hash": "a7f42f0fd9aeb61c5e856bcd48056712"
   },
   "android/app/src/main/java/app/edgehop/EdgeHopService.kt": {
-    "mtime": 1796176397.6152833,
-    "seen": 1796181010.9357667,
+    "mtime": 1796181433.2712953,
+    "seen": 1796433608.1659074,
     "ast_hash": "b7ace7c1cfc0e5b0c15a1b2c6a95bd3e",
     "semantic_hash": "b7ace7c1cfc0e5b0c15a1b2c6a95bd3e"
   },
   "android/app/src/main/java/app/edgehop/Engine.kt": {
-    "mtime": 1796179374.9554834,
-    "seen": 1796181010.9357667,
+    "mtime": 1796181433.273522,
+    "seen": 1796433608.1659074,
     "ast_hash": "274c30a06ae0d8173e14bcb7a6bff3f1",
     "semantic_hash": "274c30a06ae0d8173e14bcb7a6bff3f1"
   },
   "android/app/src/main/java/app/edgehop/Gestures.kt": {
-    "mtime": 1796176397.6142838,
-    "seen": 1796181010.9357667,
+    "mtime": 1796181433.2748253,
+    "seen": 1796433608.1659074,
     "ast_hash": "e0c39983d208720002c0fb1df524fdd3",
     "semantic_hash": "e0c39983d208720002c0fb1df524fdd3"
   },
@@ -60,10 +60,10 @@
     "semantic_hash": "bb3e21b7e450aa322370f16f87aa0061"
   },
   "android/app/src/main/java/app/edgehop/MainActivity.kt": {
-    "mtime": 1796178129.5017946,
-    "seen": 1796181010.9357667,
-    "ast_hash": "5285f7e1f361473d6a650e41782bb51a",
-    "semantic_hash": "5285f7e1f361473d6a650e41782bb51a"
+    "mtime": 1796225885.2200592,
+    "seen": 1796433608.1659074,
+    "ast_hash": "8e95422c25fabe7030a3c049ee3b6c5a",
+    "semantic_hash": ""
   },
   "android/app/src/main/java/app/edgehop/PeerLink.kt": {
     "mtime": 1796165572.0875056,
@@ -78,16 +78,16 @@
     "semantic_hash": "ad44132151fca1ac8ababcf3dfc09343"
   },
   "android/app/src/main/java/app/edgehop/TouchpadActivity.kt": {
-    "mtime": 1796177169.7961638,
-    "seen": 1796181010.9357667,
-    "ast_hash": "46cc49fe25752b6bd6e7d4f8527c90ea",
-    "semantic_hash": "46cc49fe25752b6bd6e7d4f8527c90ea"
+    "mtime": 1796181433.277855,
+    "seen": 1796433608.1659074,
+    "ast_hash": "314548ef556ee663bef606a5f6b11624",
+    "semantic_hash": ""
   },
   "android/app/src/main/java/app/edgehop/Ui.kt": {
-    "mtime": 1796178118.351091,
-    "seen": 1796181010.9357667,
-    "ast_hash": "87c10e03d4d100b4292e234f67f12107",
-    "semantic_hash": "87c10e03d4d100b4292e234f67f12107"
+    "mtime": 1796181433.279956,
+    "seen": 1796433608.1659074,
+    "ast_hash": "3c3f012f44ba4d22af8fdd7bbbb2bdee",
+    "semantic_hash": ""
   },
   "android/build.gradle.kts": {
     "mtime": 1796165219.0598207,
@@ -132,10 +132,10 @@
     "semantic_hash": "3cd05493bfe65eccbec8354b374d5d13"
   },
   "windows/EdgeHop.Core/Node.cs": {
-    "mtime": 1796176605.1053164,
-    "seen": 1796181010.9357667,
-    "ast_hash": "ac03c6adffd1fa681ff4c42429de6296",
-    "semantic_hash": "ac03c6adffd1fa681ff4c42429de6296"
+    "mtime": 1796181433.307133,
+    "seen": 1796433608.1659074,
+    "ast_hash": "10e5cd9e3177cba5d683396d2db24e27",
+    "semantic_hash": ""
   },
   "windows/EdgeHop.Core/PeerLink.cs": {
     "mtime": 1796164772.980285,
@@ -168,10 +168,10 @@
     "semantic_hash": "1343513cae5cbda955be97ff1db63c1b"
   },
   "windows/EdgeHop/AppSettings.cs": {
-    "mtime": 1796176680.7606347,
-    "seen": 1796181010.9357667,
-    "ast_hash": "6a596d12884f13ed3df49bbafdcbe12f",
-    "semantic_hash": "6a596d12884f13ed3df49bbafdcbe12f"
+    "mtime": 1796181433.3091345,
+    "seen": 1796433608.1659074,
+    "ast_hash": "26445e18bba6ed64ca3638b08824df07",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/Autostart.cs": {
     "mtime": 1796170276.1046467,
@@ -186,16 +186,16 @@
     "semantic_hash": "9b5b773905b0f3e44883c12f6d8babb8"
   },
   "windows/EdgeHop/EdgeHop.csproj": {
-    "mtime": 1796177286.84585,
-    "seen": 1796181010.9357667,
-    "ast_hash": "9446b94141906dc6b47ff36e1f079c2b",
-    "semantic_hash": "9446b94141906dc6b47ff36e1f079c2b"
+    "mtime": 1796433411.675207,
+    "seen": 1796433608.1659074,
+    "ast_hash": "6ef55d23ffb56aa2aab96a85b59c74b5",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/Firewall.cs": {
-    "mtime": 1796176945.3400667,
-    "seen": 1796181010.9357667,
-    "ast_hash": "c0509710aef49eb76200c22649b5063a",
-    "semantic_hash": "c0509710aef49eb76200c22649b5063a"
+    "mtime": 1796181433.3116267,
+    "seen": 1796433608.1659074,
+    "ast_hash": "4ad3558c1dd71f3330f3e5e44fd8a3d5",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/Hooks.cs": {
     "mtime": 1796167298.1399882,
@@ -216,16 +216,16 @@
     "semantic_hash": "b93e4a88c882936ccf2eb6d42af5b01e"
   },
   "windows/EdgeHop/LayoutCanvas.cs": {
-    "mtime": 1796176920.4793177,
-    "seen": 1796181010.9357667,
-    "ast_hash": "80239ec898b0ea12c7325c85cc7231dd",
-    "semantic_hash": "80239ec898b0ea12c7325c85cc7231dd"
+    "mtime": 1796181433.3131385,
+    "seen": 1796433608.1659074,
+    "ast_hash": "2cb429d458a8a314ccf0c6b550f8129d",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/MainForm.cs": {
-    "mtime": 1796177268.1991832,
-    "seen": 1796181010.9357667,
-    "ast_hash": "9f9eb311499a7d228f59e4a02ca32cc5",
-    "semantic_hash": "9f9eb311499a7d228f59e4a02ca32cc5"
+    "mtime": 1796225872.0430748,
+    "seen": 1796433608.1659074,
+    "ast_hash": "2ff81e58a88009e92680d2497dc1d02c",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/Native.cs": {
     "mtime": 1796164842.399556,
@@ -234,16 +234,16 @@
     "semantic_hash": "daaf80ac1e6d41d051bf56e542c7e9d0"
   },
   "windows/EdgeHop/Program.cs": {
-    "mtime": 1796177146.8960805,
-    "seen": 1796181010.9357667,
-    "ast_hash": "defdbcb62b65e084b434fb79d2750d02",
-    "semantic_hash": "defdbcb62b65e084b434fb79d2750d02"
+    "mtime": 1796181433.3156939,
+    "seen": 1796433608.1659074,
+    "ast_hash": "61bdb090a875eca9c0f3796fcecbb80a",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/Router.cs": {
-    "mtime": 1796177092.9191213,
-    "seen": 1796181010.9357667,
-    "ast_hash": "56517742c61e1c5791a0c06f76ef2597",
-    "semantic_hash": "56517742c61e1c5791a0c06f76ef2597"
+    "mtime": 1796181433.3171444,
+    "seen": 1796433608.1659074,
+    "ast_hash": "28b7e6154f5fd4e4def821059e2bf632",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/Screens.cs": {
     "mtime": 1796164988.9849975,
@@ -252,39 +252,87 @@
     "semantic_hash": "1ee87993b914674c337f2e10788aebe2"
   },
   "windows/EdgeHop/TrayApp.cs": {
-    "mtime": 1796177146.894188,
-    "seen": 1796181010.9357667,
-    "ast_hash": "005e69dcb3ff40868fc623207a488e31",
-    "semantic_hash": "005e69dcb3ff40868fc623207a488e31"
+    "mtime": 1796433412.019315,
+    "seen": 1796433608.1659074,
+    "ast_hash": "59be21b6e64d6bb1047042aadfb12eb5",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/UI/Controls.cs": {
-    "mtime": 1796177227.7324965,
-    "seen": 1796181010.9357667,
-    "ast_hash": "b3ae0a96e687d5deb22f7299a8785796",
-    "semantic_hash": "b3ae0a96e687d5deb22f7299a8785796"
+    "mtime": 1796181433.321046,
+    "seen": 1796433608.1659074,
+    "ast_hash": "515e8f76f2191f73550894fb0d190494",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/UI/SwitchToast.cs": {
-    "mtime": 1796176944.6203034,
-    "seen": 1796181010.9357667,
-    "ast_hash": "d1e18569206c6aa3c487be1093902583",
-    "semantic_hash": "d1e18569206c6aa3c487be1093902583"
+    "mtime": 1796181433.3220565,
+    "seen": 1796433608.1659074,
+    "ast_hash": "2b7096fecf5842ec59f83dad304dc76b",
+    "semantic_hash": ""
   },
   "windows/EdgeHop/UI/Theme.cs": {
-    "mtime": 1796176713.4908307,
-    "seen": 1796181010.9357667,
-    "ast_hash": "bd7e4ef050650f0ef161f2fc4fc4b83e",
-    "semantic_hash": "bd7e4ef050650f0ef161f2fc4fc4b83e"
+    "mtime": 1796181433.323056,
+    "seen": 1796433608.1659074,
+    "ast_hash": "1d355564b2934c122e1e3136447b51a5",
+    "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796179487.3263595,
-    "seen": 1796181010.9357667,
-    "ast_hash": "128ab70a796c1210127b838816490715",
-    "semantic_hash": "128ab70a796c1210127b838816490715"
+    "mtime": 1796225896.5495133,
+    "seen": 1796433608.1659074,
+    "ast_hash": "d5a2df923deec07a2299be03595f82e6",
+    "semantic_hash": ""
   },
   "docs/PROTOCOL.md": {
-    "mtime": 1796177287.2896626,
-    "seen": 1796181010.9357667,
+    "mtime": 1796181433.2829757,
+    "seen": 1796433608.1659074,
     "ast_hash": "73d82f7ebd3aad426771e6d83e324ecf",
     "semantic_hash": "73d82f7ebd3aad426771e6d83e324ecf"
+  },
+  "docs/images/android-app.png": {
+    "mtime": 1796181433.286498,
+    "seen": 1796433608.1659074,
+    "ast_hash": "cf091ee99c602c03650e4aae74bf2611",
+    "semantic_hash": ""
+  },
+  "docs/images/android-cursor.png": {
+    "mtime": 1796167907.9786935,
+    "seen": 1796433608.1659074,
+    "ast_hash": "8a0432fc43fc4b5473f63206982bccd7",
+    "semantic_hash": ""
+  },
+  "docs/images/windows-app.png": {
+    "mtime": 1796181433.2894964,
+    "seen": 1796433608.1659074,
+    "ast_hash": "85473d99ff058226a88d5daee6568adb",
+    "semantic_hash": ""
+  },
+  "screenshots/support-2026-12-02/android-after.png": {
+    "mtime": 1796233132.2053733,
+    "seen": 1796433608.1659074,
+    "ast_hash": "a3662c21d62675349eb3e2b86bef9e35",
+    "semantic_hash": ""
+  },
+  "screenshots/support-2026-12-02/android-before.png": {
+    "mtime": 1796233069.523389,
+    "seen": 1796433608.1659074,
+    "ast_hash": "d01d58daaecf54b9116e039858dd96bc",
+    "semantic_hash": ""
+  },
+  "screenshots/support-2026-12-02/android-button.png": {
+    "mtime": 1796233124.2877674,
+    "seen": 1796433608.1659074,
+    "ast_hash": "8bfe4e3ede36ae9a5a0deb645826efcb",
+    "semantic_hash": ""
+  },
+  "screenshots/support-2026-12-02/windows.png": {
+    "mtime": 1796226816.558807,
+    "seen": 1796433608.1659074,
+    "ast_hash": "0fae28e76199a11848de6b87e4c85598",
+    "semantic_hash": ""
+  },
+  "TASK_FOLLOWUP.md": {
+    "mtime": 1796433998.1805303,
+    "seen": 1796434038.5134408,
+    "ast_hash": "b0fe66734ddc149e4aac9bda53130f9f",
+    "semantic_hash": ""
   }
 }

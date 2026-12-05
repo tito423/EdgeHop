@@ -15,7 +15,6 @@
     <Version>1.2.0</Version>
     <Product>EdgeHop</Product>
     <Description>One mouse and keyboard across Windows PCs and Android phones.</Description>
-    <InvariantGlobalization>true</InvariantGlobalization>
     <TieredPGO>true</TieredPGO>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <!-- UI controls are built in code, never in the designer -->
