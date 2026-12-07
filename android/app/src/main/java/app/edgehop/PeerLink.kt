@@ -80,8 +80,8 @@ class PeerLink private constructor(
         Thread(::writeLoop, "edgehop-tx").apply { isDaemon = true; priority = Thread.MAX_PRIORITY }.start()
         Thread({
             while (!closed) {
-                try { Thread.sleep(1000) } catch (_: InterruptedException) { break }
-                if (SystemClock.elapsedRealtime() - lastRx > 6000) { close("timeout"); break }
+                try { Thread.sleep(2000) } catch (_: InterruptedException) { break }
+                if (SystemClock.elapsedRealtime() - lastRx > 20_000) { close("timeout"); break }
                 send(Msg.ping(System.nanoTime()))
             }
         }, "edgehop-ping").apply { isDaemon = true }.start()

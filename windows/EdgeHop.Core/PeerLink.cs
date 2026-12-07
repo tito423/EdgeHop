@@ -93,13 +93,21 @@ public sealed class PeerLink : IDisposable
     public void Start()
     {
         _socket.ReceiveTimeout = 0; // liveness is checked by the ping timer
+        _socket.SendTimeout = 0;    // do not drop on transient Wi-Fi power-save bursts
+        try
+        {
+            _socket.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveTime, 5);
+            _socket.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveInterval, 2);
+            _socket.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.TcpKeepAliveRetryCount, 5);
+        }
+        catch { /* best-effort OS keepalive tuning */ }
         new Thread(ReadLoop) { IsBackground = true, Name = "EdgeHop rx " + Name, Priority = ThreadPriority.AboveNormal }.Start();
         new Thread(WriteLoop) { IsBackground = true, Name = "EdgeHop tx " + Name, Priority = ThreadPriority.AboveNormal }.Start();
         _pingTimer = new Timer(_ =>
         {
-            if (Environment.TickCount64 - _lastRx > 6000) { Close("timeout"); return; }
+            if (Environment.TickCount64 - _lastRx > 20_000) { Close("timeout"); return; }
             Send(Msg.Ping(Stopwatch.GetTimestamp()));
-        }, null, 1000, 1000);
+        }, null, 2000, 2000);
     }
 
     public void Send(Msg m)

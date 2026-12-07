@@ -12,6 +12,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 import org.json.JSONObject
@@ -93,6 +94,7 @@ object Engine {
     private var server: ServerSocket? = null
     private var wifiLock: WifiManager.WifiLock? = null
     private var multicastLock: WifiManager.MulticastLock? = null
+    private var wakeLock: PowerManager.WakeLock? = null
     @Volatile private var lastClipboard = ""
 
     private val prefs get() = app.getSharedPreferences("edgehop", Context.MODE_PRIVATE)
@@ -175,6 +177,8 @@ object Engine {
         @Suppress("DEPRECATION")
         val mode = if (Build.VERSION.SDK_INT >= 29) WifiManager.WIFI_MODE_FULL_LOW_LATENCY else WifiManager.WIFI_MODE_FULL_HIGH_PERF
         wifiLock = wm.createWifiLock(mode, "edgehop-low-latency").apply { setReferenceCounted(false) }
+        val pm = app.getSystemService(Context.POWER_SERVICE) as PowerManager
+        wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "edgehop:link").apply { setReferenceCounted(false) }
         watchLan()
     }
 
@@ -243,6 +247,7 @@ object Engine {
     fun start() {
         if (started) return
         started = true
+        KeepAliveService.ensureRunning(app)
         io.execute {
             master = Crypto.master(code)
             fingerprint = Crypto.fingerprint(master)
@@ -307,7 +312,7 @@ object Engine {
                 val now = SystemClock.elapsedRealtime()
                 if (peers.isNotEmpty()) noPeersSince = now
                 // Re-dial devices we were paired with: unicast works where broadcasts are filtered.
-                if (peers.isEmpty() && (now / 2000) % 5 == 0L) {
+                if (peers.isEmpty() && (now / 2000) % 2 == 0L) {
                     for ((did, addr) in knownAddrs) if (get(did) == null) connect(addr, TCP_PORT, quiet = true)
                 }
                 if (autoScan && uiVisible && peers.isEmpty() && now - noPeersSince > 6000 && now - lastScan > 30_000) scanSubnet()
@@ -315,7 +320,13 @@ object Engine {
                 // Hold the multicast lock only while we may still need to hear new devices.
                 if (peers.isEmpty() || seen.values.any { it.fingerprint == fingerprint && get(it.id) == null }) multicastLock?.acquire()
                 else multicastLock?.release()
-                if (peers.isEmpty()) wifiLock?.release() else wifiLock?.acquire()
+                if (peers.isEmpty()) {
+                    wifiLock?.release()
+                    if (wakeLock?.isHeld == true) wakeLock?.release()
+                } else {
+                    wifiLock?.acquire()
+                    if (wakeLock?.isHeld != true) wakeLock?.acquire()
+                }
                 notifyChanged()
                 Thread.sleep(2000)
             } catch (e: InterruptedException) {
@@ -523,7 +534,13 @@ object Engine {
             if (controllerId == l.id) { controllerId = null; sink?.onRelease() }
             if (remoteId == l.id) remoteId = null
             notifyChanged()
+            val retryable = reason != "replaced" && reason != "duplicate" && reason != "pairing code changed" && reason != "self"
+            val host = l.remote.address.hostAddress
+            if (retryable && !host.isNullOrEmpty()) {
+                main.postDelayed({ if (get(l.id) == null) connect(host, TCP_PORT, quiet = true) }, 1500)
+            }
         }
+        KeepAliveService.ensureRunning(app)
         link.start()
         lastError = ""
         link.remote.address.hostAddress?.let { addr -> knownAddrs = knownAddrs + (link.id to addr) }

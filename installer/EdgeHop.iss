@@ -2,7 +2,7 @@
 ; self-contained exe (the .NET runtime is inside it) and passes AppVersion / SourceExe.
 
 #ifndef AppVersion
-  #define AppVersion "1.2.1"
+  #define AppVersion "1.2.2"
 #endif
 #ifndef SourceExe
   #define SourceExe "..\dist\full\EdgeHop.exe"
